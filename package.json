@@ -1,0 +1,33 @@
+{
+  "name": "qa-coding-challenge-playwright-ts",
+  "version": "1.0.0",
+  "description": "QA Coding Challenge - Playwright TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "clean:allure": "node -e \"const fs = require('fs'); const path = require('path'); const dir = path.join(process.cwd(), 'allure-results'); if (fs.existsSync(dir)) { fs.readdirSync(dir).forEach(f => fs.unlinkSync(path.join(dir, f))); console.log('allure-results limpiado'); }\"",
+    "clean:report": "node -e \"const fs = require('fs'); const path = require('path'); const dir = path.join(process.cwd(), 'allure-report'); if (fs.existsSync(dir)) { fs.rmSync(dir, { recursive: true, force: true }); console.log('allure-report eliminado'); }\"",
+    "clean": "npm run clean:allure && npm run clean:report",
+    "test": "npm run clean:allure && npx playwright test",
+    "test:headed": "npm run clean:allure && npx playwright test --headed",
+    "test:headed:serial": "npm run clean:allure && npx playwright test --headed --workers=1",
+    "test:tinymce": "npm run clean:allure && npx playwright test tests/e2e/tinyMCE/tinymce.spec.ts",
+    "test:nested": "npm run clean:allure && npx playwright test tests/e2e/nestedFrames/nested-frames.spec.ts",
+    "test:windows": "npm run clean:allure && npx playwright test tests/e2e/windows/windows.spec.ts",
+    "test:debug": "npx playwright test --debug",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "npm run allure:generate && allure open allure-report",
+    "allure:clean": "npm run clean"
+  },
+  "keywords": ["playwright", "typescript", "automation", "e2e"],
+  "author": "Cristofer Nuñez",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.0",
+    "allure-js-commons": "^3.0.0",
+    "uuid": "^9.0.1"
+  }
+}
+
